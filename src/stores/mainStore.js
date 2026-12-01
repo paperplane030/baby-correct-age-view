@@ -129,10 +129,8 @@ export const useMainStoreStore = defineStore('mainStore', {
     residentDoctor: '',
     // 是否顯示住院醫師
     isShowResidentDoctor: false,
-    // RDS
-    isRDS: false,
-    // 是否高危險
-    isDangerous: false,
+    // RDS收案是否為高危險
+    isRDSDangerous: '',
   }),
   getters: {
     weightDiff(state) {
@@ -170,8 +168,7 @@ export const useMainStoreStore = defineStore('mainStore', {
         this.isShowMainDoctor = this.data.isShowMainDoctor || false;
         this.isShowMainNurse = this.data.isShowMainNurse || false;
         this.isShowResidentDoctor = this.data.isShowResidentDoctor || false;
-        this.isRDS = this.data.isRDS || false;
-        this.isDangerous = this.data.isDangerous || false;
+        this.isRDSDangerous = this.data.isRDSDangerous || '';
       }
     },
     addDefaultNurseOptions() {
@@ -272,8 +269,7 @@ export const useMainStoreStore = defineStore('mainStore', {
         isShowMainDoctor: this.isShowMainDoctor,
         isShowMainNurse: this.isShowMainNurse,
         isShowResidentDoctor: this.isShowResidentDoctor,
-        isRDS: this.isRDS,
-        isDangerous: this.isDangerous,
+        isRDSDangerous: this.isRDSDangerous,
       });
     },
     addDefaultMainDoctorOptions() {

@@ -27,16 +27,23 @@
                 </div>
               </div>
 
-              <q-checkbox
-                class="q-mr-md"
-                v-model="pageStore.isRDS"
-                label="RDS收案"
-              ></q-checkbox>
-              <q-checkbox
-                class="q-mr-md"
-                v-model="pageStore.isDangerous"
-                label="高危險"
-              ></q-checkbox>
+              <div class="q-gutter-sm">
+                <q-radio
+                  v-model="pageStore.isRDSDangerous"
+                  val=""
+                  label="不收案"
+                />
+                <q-radio
+                  v-model="pageStore.isRDSDangerous"
+                  val="RDS"
+                  label="RDS收案"
+                />
+                <q-radio
+                  v-model="pageStore.isRDSDangerous"
+                  val="RDSDangerous"
+                  label="高危險RDS收案"
+                />
+              </div>
             </div>
             <div class="form-item row items-center text-dark">
               <div class="col-auto">
